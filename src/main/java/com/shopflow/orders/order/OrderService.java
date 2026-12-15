@@ -84,10 +84,10 @@ public class OrderService {
     }
 
     private void reserveStock(Product product, int quantity) {
-        if (product.getStock() < quantity) {
+        int updated = productRepository.reserveStock(product.getId(), quantity);
+        if (updated == 0) {
             throw new InvalidOrderException("Not enough stock for product " + product.getId());
         }
         product.setStock(product.getStock() - quantity);
-        productRepository.save(product);
     }
 }
