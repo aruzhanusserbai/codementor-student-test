@@ -88,6 +88,5 @@ public class OrderService {
         if (updated == 0) {
             throw new InvalidOrderException("Not enough stock for product " + product.getId());
         }
-        product.setStock(product.getStock() - quantity);
     }
 }
