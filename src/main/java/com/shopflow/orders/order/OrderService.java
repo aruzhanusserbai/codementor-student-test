@@ -53,7 +53,7 @@ public class OrderService {
             }
             reserveStock(product, itemRequest.getQuantity());
             BigDecimal lineTotal = product.getPrice().multiply(BigDecimal.valueOf(itemRequest.getQuantity()));
-            total.add(lineTotal);
+            total = total.add(lineTotal);
             order.addItem(new OrderItem(product, itemRequest.getQuantity(), product.getPrice()));
         }
         order.setTotal(total);
